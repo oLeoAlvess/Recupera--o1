@@ -1,0 +1,54 @@
+<ion-content [fullscreen]="true" class="welcome-content">
+  <div class="welcome-container">
+    <!-- Header com logo/título -->
+    <div class="header-section">
+      <ion-icon name="location-outline" class="main-icon"></ion-icon>
+      <h1 class="welcome-title">Bem-vindo ao</h1>
+      <h2 class="service-title">Consulta CEP</h2>
+      <p class="subtitle">Seu serviço completo de busca de endereços</p>
+    </div>
+
+    <!-- Seção de recursos -->
+    <div class="features-section">
+      <h3>O que você pode fazer:</h3>
+      
+      <div class="feature-item">
+        <ion-icon name="search-outline" class="feature-icon"></ion-icon>
+        <div class="feature-text">
+          <h4>Buscar por CEP</h4>
+          <p>Digite um CEP e encontre o endereço completo instantaneamente</p>
+        </div>
+      </div>
+
+      <div class="feature-item">
+        <ion-icon name="map-outline" class="feature-icon"></ion-icon>
+        <div class="feature-text">
+          <h4>Consulta Rápida</h4>
+          <p>Resultados precisos com informações de rua, bairro, cidade e estado</p>
+        </div>
+      </div>
+
+      <div class="feature-item">
+        <ion-icon name="checkmark-circle-outline" class="feature-icon"></ion-icon>
+        <div class="feature-text">
+          <h4>Dados Confiáveis</h4>
+          <p>Informações sempre atualizadas dos Correios</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Call to action -->
+    <div class="cta-section">
+      <p class="cta-text">Pronto para começar?</p>
+      <ion-button expand="block" size="large" color="primary" class="cta-button" (click)="startSearch()">
+        <ion-icon name="search" slot="start"></ion-icon>
+        Começar Busca
+      </ion-button>
+    </div>
+
+    <div class="cta-section">
+      <ion-button expand="block" size="large" color="primary" class="cta-button" (click)="goToAboutMe()">
+        <ion-icon name="person-outline" slot="start"></ion-icon>
+        Sobre Mim
+      </ion-button>
+    </div>

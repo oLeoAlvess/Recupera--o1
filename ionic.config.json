@@ -1,0 +1,7 @@
+{
+  "name": "consultar-cep",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}

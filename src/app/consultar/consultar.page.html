@@ -1,0 +1,119 @@
+<ion-content [fullscreen]="true" class="welcome-content">
+  <div class="welcome-container">
+    <!-- Header com logo/título -->
+    <div class="header-section">
+      <ion-icon name="search-outline" class="main-icon"></ion-icon>
+      <h1 class="welcome-title">Consulta de</h1>
+      <h2 class="service-title">CEP</h2>
+      <p class="subtitle">Digite um CEP e encontre o endereço completo</p>
+    </div>
+
+    <!-- Seção de consulta -->
+    <div class="search-section">
+      <div class="search-card">
+        <ion-item lines="none" class="search-input-item">
+          <ion-icon name="location-outline" slot="start" class="input-icon"></ion-icon>
+          <ion-label position="floating">Digite o CEP</ion-label>
+          <ion-input type="text" [(ngModel)]="cep" (ionInput)="formatCep(); resetResponse()" maxlength="9"></ion-input>
+        </ion-item>
+
+        <ion-button expand="block" size="large" color="primary" class="search-button" (click)="consultarCep()">
+          <ion-icon name="search" slot="start"></ion-icon>
+          Buscar
+        </ion-button>
+      </div>
+    </div>
+
+    <!-- Resultado da consulta -->
+    <div class="result-section" *ngIf="dados || errorMessage">
+      <div *ngIf="dados" class="result-card success-result">
+        <div class="result-header">
+          <ion-icon name="checkmark-circle-outline" class="result-icon success"></ion-icon>
+          <h3>CEP Encontrado</h3>
+        </div>
+
+        <div class="result-item">
+          <ion-icon name="home-outline" class="detail-icon"></ion-icon>
+          <div class="result-text">
+            <h4>Logradouro</h4>
+            <p>{{ dados.logradouro }}</p>
+          </div>
+        </div>
+
+        <div class="result-item">
+          <ion-icon name="business-outline" class="detail-icon"></ion-icon>
+          <div class="result-text">
+            <h4>Bairro</h4>
+            <p>{{ dados.bairro }}</p>
+          </div>
+        </div>
+
+        <div class="result-item">
+          <ion-icon name="location-outline" class="detail-icon"></ion-icon>
+          <div class="result-text">
+            <h4>Cidade</h4>
+            <p>{{ dados.localidade }}</p>
+          </div>
+        </div>
+
+        <div class="result-item">
+          <ion-icon name="flag-outline" class="detail-icon"></ion-icon>
+          <div class="result-text">
+            <h4>Estado</h4>
+            <p>{{ dados.uf }}</p>
+          </div>
+        </div>
+      </div>
+
+      <div *ngIf="errorMessage" class="result-card error-result">
+        <div class="result-header">
+          <ion-icon name="close-circle-outline" class="result-icon error"></ion-icon>
+          <h3>Erro na Consulta</h3>
+        </div>
+        <p class="error-message">{{ errorMessage }}</p>
+      </div>
+    </div>
+
+    <!-- Dicas de uso -->
+    <div class="tips-section" *ngIf="!dados && !errorMessage">
+      <h3>Dicas para uma busca eficiente:</h3>
+
+      <div class="tip-item">
+        <ion-icon name="information-circle-outline" class="tip-icon"></ion-icon>
+        <div class="tip-text">
+          <h4>Formato Correto</h4>
+          <p>Digite o CEP com ou sem hífen (12345-678 ou 12345678)</p>
+        </div>
+      </div>
+
+      <div class="tip-item">
+        <ion-icon name="shield-checkmark-outline" class="tip-icon"></ion-icon>
+        <div class="tip-text">
+          <h4>Dados Confiáveis</h4>
+          <p>Informações obtidas diretamente da base dos Correios</p>
+        </div>
+      </div>
+
+      <div class="tip-item">
+        <ion-icon name="flash-outline" class="tip-icon"></ion-icon>
+        <div class="tip-text">
+          <h4>Consulta Instantânea</h4>
+          <p>Resultados em tempo real sem necessidade de cadastro</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Seção de navegação -->
+    <div class="navigation-section">
+      <ion-button expand="block" size="large" color="primary" class="nav-button" (click)="goToHome()">
+        <ion-icon name="home-outline" slot="start"></ion-icon>
+        Início
+      </ion-button>
+
+      <ion-button expand="block" size="large" color="primary" class="nav-button" (click)="goToAboutMe()">
+        <ion-icon name="person-outline" slot="start"></ion-icon>
+        Sobre Mim
+      </ion-button>
+    </div>
+  </div>
+</ion-content>

@@ -1,0 +1,27 @@
+
+.foto {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  margin: 20px auto;
+  display: block;
+}
+
+
+.cta-button {
+  --background: #ffd700;
+  --color: #333;
+  --border-radius: 25px;
+  --box-shadow: 0 4px 16px rgba(255, 215, 0, 0.4);
+  font-weight: 600;
+  font-size: 1.1rem;
+  height: 10px;
+  padding: 10px;
+  margin-bottom: 8px; 
+  
+  &:hover {
+    --box-shadow: 0 6px 20px rgba(255, 215, 0, 0.6);
+    transform: translateY(-2px);
+    transition: all 0.3s ease;
+  }
+}

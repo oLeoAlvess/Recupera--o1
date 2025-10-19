@@ -1,0 +1,228 @@
+.welcome-content {
+  --padding-start: 16px;
+  --padding-end: 16px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.welcome-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 20px 0;
+}
+
+/* Header Section */
+.header-section {
+  text-align: center;
+  padding: 40px 20px 20px;
+  color: white;
+}
+
+.main-icon {
+  font-size: 4rem;
+  color: #a7e0d8;
+  margin-bottom: 20px;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+}
+
+.welcome-title {
+  font-size: 1.8rem;
+  font-weight: 300;
+  margin: 0;
+  opacity: 0.9;
+}
+
+.service-title {
+  font-size: 2.5rem;
+  font-weight: bold;
+  margin: 10px 0;
+  color: #a7e0d8;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.subtitle {
+  font-size: 1.1rem;
+  opacity: 0.8;
+  margin: 0;
+  font-style: italic;
+}
+
+/* Features Section */
+.features-section {
+  padding: 20px;
+
+  h3 {
+    color: white;
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 1.4rem;
+    font-weight: 600;
+  }
+}
+
+.feature-item {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 25px;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 15px;
+  border-radius: 12px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.feature-icon {
+  font-size: 1.8rem;
+  color: #a7e0d8;
+  margin-right: 15px;
+  margin-top: 5px;
+  min-width: 30px;
+}
+
+.feature-text {
+  flex: 1;
+
+  h4 {
+    color: white;
+    margin: 0 0 8px 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+  }
+
+  p {
+    color: rgba(255, 255, 255, 0.8);
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.4;
+  }
+}
+
+/* Call to Action Section */
+.cta-section {
+  padding: 20px;
+  text-align: center;
+}
+
+.cta-text {
+  color: white;
+  font-size: 1.2rem;
+  margin-bottom: 20px;
+  font-weight: 500;
+}
+
+.cta-button {
+  --background: #a7e0d8;
+  --color: #333;
+  --border-radius: 25px;
+  --box-shadow: 0 4px 16px rgba(255, 215, 0, 0.4);
+  font-weight: 600;
+  font-size: 1.1rem;
+  height: 50px;
+
+  &:hover {
+    --box-shadow: 0 6px 20px rgba(255, 215, 0, 0.6);
+    transform: translateY(-2px);
+    transition: all 0.3s ease;
+  }
+}
+
+/* Info Section */
+.info-section {
+  padding: 0 20px 20px;
+
+  ion-card {
+    --background: rgba(255, 255, 255, 0.95);
+    --border-radius: 12px;
+    margin: 0;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  }
+
+  ion-card-content {
+    padding: 16px;
+  }
+}
+
+.tip-content {
+  display: flex;
+  align-items: flex-start;
+
+  .tip-icon {
+    font-size: 1.5rem;
+    color: #667eea;
+    margin-right: 12px;
+    margin-top: 2px;
+  }
+
+  h5 {
+    color: #333;
+    margin: 0 0 5px 0;
+    font-weight: 600;
+    font-size: 1rem;
+  }
+
+  p {
+    color: #666;
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.4;
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 576px) {
+  .service-title {
+    font-size: 2rem;
+  }
+
+  .welcome-title {
+    font-size: 1.5rem;
+  }
+
+  .feature-item {
+    padding: 12px;
+  }
+
+  .header-section {
+    padding: 20px 15px 15px;
+  }
+}
+
+/* Animation for better UX */
+.feature-item {
+  animation: slideInUp 0.6s ease forwards;
+  opacity: 0;
+  transform: translateY(20px);
+
+  &:nth-child(1) {
+    animation-delay: 0.1s;
+  }
+  &:nth-child(2) {
+    animation-delay: 0.2s;
+  }
+  &:nth-child(3) {
+    animation-delay: 0.3s;
+  }
+}
+
+@keyframes slideInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.header-section {
+  animation: fadeInDown 0.8s ease;
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
